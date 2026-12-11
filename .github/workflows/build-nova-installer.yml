@@ -1,0 +1,76 @@
+name: "🚀 Build Nova Windows Installer"
+
+# Builds the Nova stub installer (Tauri) on Windows and publishes it
+# as a GitHub Release asset so the Nova website can link to it.
+# Trigger manually from the Actions tab, or on version tags.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 10
+
+      - name: Install dependencies
+        run: |
+          cd ./static/installers/stub-win64-installer
+          pnpm install
+
+      - name: Build installer
+        run: |
+          cd ./static/installers/stub-win64-installer
+          pnpm tauri build
+
+      - name: Prepare release asset
+        run: |
+          mkdir -p ./output
+          cp ./static/installers/stub-win64-installer/src-tauri/target/release/stub-installer.exe ./output/nova-stub.installer.exe
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-stub-installer
+          path: output/nova-stub.installer.exe
+          retention-days: 90
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: output/nova-stub.installer.exe
+          name: Nova ${{ github.ref_name }}
+          body: |
+            ## Nova Browser ${{ github.ref_name }}
+
+            Your private window to the web — privacy-first, AI-powered search,
+            and mood-based customization.
+
+            **Created by Onyz Studio**
+
+            ### Download
+            - `nova-stub.installer.exe` — Windows 10/11 (64-bit) web installer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

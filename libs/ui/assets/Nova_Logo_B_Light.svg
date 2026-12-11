@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="Nova">
+  <defs>
+    <linearGradient id="novaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="novaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131a3d"/>
+      <stop offset="100%" stop-color="#0a0f26"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#novaBg)" stroke="url(#novaGrad)" stroke-width="1.5"/>
+  <path d="M14 36 V14 L34 36 V14" fill="none" stroke="url(#novaGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="url(#novaGrad)" stroke-width="1.6" transform="rotate(-24 24 24)" opacity="0.85"/>
+  <path d="M38 8 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z" fill="#cffafe"/>
+  <text x="58" y="33" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#eef2ff">Nova</text>
+</svg>

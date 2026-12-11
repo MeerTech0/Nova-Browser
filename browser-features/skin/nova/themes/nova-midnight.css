@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Nova Browser — Mood Theme: MIDNIGHT 🌌
+   Deep navy with violet glow. The default Nova mood.
+   Usage: copy this file to your profile's chrome/userChrome.css
+   (enable toolkit.legacyUserProfileCustomizations.stylesheets = true)
+   ========================================================================== */
+
+:root {
+  --nova-bg: #070b1a;
+  --nova-bg-elevated: #0d1330;
+  --nova-bg-toolbar: #0a0f26;
+  --nova-accent: #7c5cff;
+  --nova-accent-2: #22d3ee;
+  --nova-text: #e8ecff;
+  --nova-text-dim: #9aa3c7;
+  --nova-border: rgba(124, 92, 255, 0.25);
+  --nova-glow: 0 0 24px rgba(124, 92, 255, 0.35);
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#browser {
+  background: var(--nova-bg-toolbar) !important;
+  color: var(--nova-text) !important;
+}
+
+.tabbrowser-tab {
+  border-radius: 10px !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabbrowser-tab[selected] {
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.28), rgba(34, 211, 238, 0.14)) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) {
+  background: rgba(124, 92, 255, 0.12) !important;
+}
+
+#urlbar {
+  background: var(--nova-bg-elevated) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 12px !important;
+  color: var(--nova-text) !important;
+}
+
+#urlbar:focus-within {
+  border-color: var(--nova-accent) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+toolbarbutton,
+toolbarbutton:hover {
+  color: var(--nova-text) !important;
+}
+
+toolbarbutton:hover {
+  background: rgba(124, 92, 255, 0.18) !important;
+  border-radius: 8px !important;
+}
+
+::selection {
+  background: var(--nova-accent) !important;
+  color: #fff !important;
+}

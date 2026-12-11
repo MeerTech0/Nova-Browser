@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Nova Browser — Mood Theme: AURORA ✨
+   Shifting green-violet northern lights. Animated glow included.
+   ========================================================================== */
+
+:root {
+  --nova-bg: #0a0f1e;
+  --nova-bg-elevated: #131a33;
+  --nova-bg-toolbar: #0d1428;
+  --nova-accent: #a78bfa;
+  --nova-accent-2: #34d399;
+  --nova-text: #eef2ff;
+  --nova-text-dim: #a5b4d4;
+  --nova-border: rgba(167, 139, 250, 0.28);
+  --nova-glow: 0 0 24px rgba(167, 139, 250, 0.35);
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#browser {
+  background: var(--nova-bg-toolbar) !important;
+  color: var(--nova-text) !important;
+}
+
+.tabbrowser-tab {
+  border-radius: 10px !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabbrowser-tab[selected] {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.30), rgba(52, 211, 153, 0.16)) !important;
+  box-shadow: var(--nova-glow) !important;
+  animation: nova-aurora-shift 8s ease-in-out infinite alternate;
+}
+
+@keyframes nova-aurora-shift {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(40deg); }
+}
+
+.tabbrowser-tab:hover:not([selected]) {
+  background: rgba(167, 139, 250, 0.12) !important;
+}
+
+#urlbar {
+  background: var(--nova-bg-elevated) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 12px !important;
+  color: var(--nova-text) !important;
+}
+
+#urlbar:focus-within {
+  border-color: var(--nova-accent) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+toolbarbutton,
+toolbarbutton:hover {
+  color: var(--nova-text) !important;
+}
+
+toolbarbutton:hover {
+  background: rgba(167, 139, 250, 0.18) !important;
+  border-radius: 8px !important;
+}
+
+::selection {
+  background: var(--nova-accent) !important;
+  color: #fff !important;
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Browser — Your Private Window to the Web</title>
+  <meta name="description" content="Nova is a privacy-first browser with AI-powered search and mood-based customization. Created by Onyz Studio." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#top" class="nav-brand">
+      <img src="logo.svg" alt="Nova Browser" class="nav-logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#ai-search">AI Search</a>
+      <a href="#themes">Mood Themes</a>
+      <a href="#download">Download</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#download">Get Nova Free</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-badge">✨ Created by Onyz Studio</div>
+    <img src="logo.svg" alt="Nova" class="hero-logo" />
+    <h1>Your Private Window<br /><span class="gradient-text">to the Web</span></h1>
+    <p class="hero-sub">
+      Nova is a privacy-first browser with AI-powered search and mood-based
+      customization. No trackers. No telemetry. No ads. Just you and the web.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#download">⬇ Download for Windows</a>
+      <a class="btn btn-ghost btn-lg" href="#features">Explore Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>0</strong><span>trackers by default</span></div>
+      <div class="stat"><strong>100%</strong><span>HTTPS-only</span></div>
+      <div class="stat"><strong>5</strong><span>mood themes</span></div>
+      <div class="stat"><strong>AI</strong><span>powered search</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <h2 class="section-title">Built Different.<br /><span class="gradient-text">Built Private.</span></h2>
+    <p class="section-sub">Every detail of Nova is designed around one idea: your browsing belongs to you.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Privacy, First</h3>
+        <p>HTTPS-only mode, strict tracking protection, third-party cookies blocked, and zero telemetry. Your data never leaves your device.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI-Powered Search</h3>
+        <p>Nova AI Search answers your questions with intelligence and sources — right from the new tab page. Ask anything, get real answers.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Customize Your Mood</h3>
+        <p>Five signature mood themes — Midnight, Sunset, Ocean, Forest, Aurora — plus full userChrome.css support. Your browser, your vibe.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Blazing Fast</h3>
+        <p>Hardware-accelerated rendering, smart tab unloading, and a feather-light UI that stays out of your way.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Safe, Always</h3>
+        <p>Safe Browsing protection without Google lookups — security that doesn't leak your history to anyone.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🧩</div>
+        <h3>All Your Extensions</h3>
+        <p>Full Firefox add-on compatibility. Everything you love, plus everything Nova adds.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- AI Search -->
+  <section class="section" id="ai-search">
+    <h2 class="section-title">Meet <span class="gradient-text">Nova AI Search</span></h2>
+    <p class="section-sub">Try it right now — ask a question and get an intelligent answer.</p>
+    <form class="ai-search-box" id="aiSearchForm">
+      <span class="ai-search-icon">✨</span>
+      <input type="text" id="aiSearchInput" placeholder="Ask Nova AI anything…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">Ask AI</button>
+    </form>
+    <p class="ai-search-note">Powered by AI · private by design · no tracking</p>
+  </section>
+
+  <!-- Mood Themes -->
+  <section class="section" id="themes">
+    <h2 class="section-title">Pick Your <span class="gradient-text">Mood</span></h2>
+    <p class="section-sub">Nova adapts to your day. Tap a mood and watch the browser transform.</p>
+
+    <div class="browser-mockup" id="browserMockup">
+      <div class="mockup-bar">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <div class="mockup-url">🔒 nova://newtab</div>
+      </div>
+      <div class="mockup-tabs">
+        <div class="mockup-tab active">New Tab</div>
+        <div class="mockup-tab">GitHub</div>
+        <div class="mockup-tab">Docs</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-logo">N</div>
+        <div class="mockup-search">✨ Ask Nova AI anything…</div>
+        <div class="mockup-tiles">
+          <div class="mockup-tile"></div>
+          <div class="mockup-tile"></div>
+          <div class="mockup-tile"></div>
+          <div class="mockup-tile"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood-picker" id="moodPicker">
+      <button class="mood-btn active" data-mood="midnight">🌌 Midnight</button>
+      <button class="mood-btn" data-mood="sunset">🌇 Sunset</button>
+      <button class="mood-btn" data-mood="ocean">🌊 Ocean</button>
+      <button class="mood-btn" data-mood="forest">🌲 Forest</button>
+      <button class="mood-btn" data-mood="aurora">✨ Aurora</button>
+    </div>
+    <p class="mood-note">5 moods included · plus unlimited custom themes with userChrome.css</p>
+  </section>
+
+  <!-- Download -->
+  <section class="section" id="download">
+    <h2 class="section-title">Get <span class="gradient-text">Nova</span> Free</h2>
+    <p class="section-sub">One lightweight installer. Two minutes to a private web.</p>
+    <div class="download-card">
+      <div class="download-info">
+        <h3>🪟 Windows 10 / 11 (64-bit)</h3>
+        <p>nova-stub.installer.exe · web installer · ~2 MB</p>
+        <ul class="req-list">
+          <li>✓ Windows 10 (64-bit) or later</li>
+          <li>✓ 4 GB RAM</li>
+          <li>✓ 500 MB disk space</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary btn-lg" id="downloadBtn" href="https://github.com/Onyz-Studio/Nova/releases/latest" target="_blank" rel="noopener">
+        ⬇ Download Nova
+      </a>
+      <p class="download-note">Free forever · open source (MPL-2.0) · no account needed</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <img src="logo.svg" alt="Nova" class="footer-logo" />
+    <p class="footer-credit">Created by <strong>Onyz Studio</strong></p>
+    <p class="footer-tag">Nova Browser — your private window to the web.</p>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#ai-search">AI Search</a>
+      <a href="#themes">Mood Themes</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/Onyz-Studio/Nova" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footer-legal">© 2025 Onyz Studio · Nova Browser is based on Mozilla Firefox · MPL-2.0</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Nova Browser — Mood Theme: FOREST 🌲
+   Fresh emerald and moss tones for calm, grounded browsing.
+   ========================================================================== */
+
+:root {
+  --nova-bg: #07150d;
+  --nova-bg-elevated: #0d2417;
+  --nova-bg-toolbar: #0a1d11;
+  --nova-accent: #34d399;
+  --nova-accent-2: #a3e635;
+  --nova-text: #e6f7ec;
+  --nova-text-dim: #93b8a1;
+  --nova-border: rgba(52, 211, 153, 0.25);
+  --nova-glow: 0 0 24px rgba(52, 211, 153, 0.30);
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#browser {
+  background: var(--nova-bg-toolbar) !important;
+  color: var(--nova-text) !important;
+}
+
+.tabbrowser-tab {
+  border-radius: 10px !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabbrowser-tab[selected] {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(163, 230, 53, 0.12)) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) {
+  background: rgba(52, 211, 153, 0.10) !important;
+}
+
+#urlbar {
+  background: var(--nova-bg-elevated) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 12px !important;
+  color: var(--nova-text) !important;
+}
+
+#urlbar:focus-within {
+  border-color: var(--nova-accent) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+toolbarbutton,
+toolbarbutton:hover {
+  color: var(--nova-text) !important;
+}
+
+toolbarbutton:hover {
+  background: rgba(52, 211, 153, 0.16) !important;
+  border-radius: 8px !important;
+}
+
+::selection {
+  background: var(--nova-accent) !important;
+  color: #07150d !important;
+}

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Nova Browser — Mood Theme: SUNSET 🌇
+   Warm amber and rose gradients for golden-hour browsing.
+   ========================================================================== */
+
+:root {
+  --nova-bg: #1a0b12;
+  --nova-bg-elevated: #2a121c;
+  --nova-bg-toolbar: #200d16;
+  --nova-accent: #fb923c;
+  --nova-accent-2: #f43f5e;
+  --nova-text: #fff1e6;
+  --nova-text-dim: #d8a48f;
+  --nova-border: rgba(251, 146, 60, 0.28);
+  --nova-glow: 0 0 24px rgba(251, 146, 60, 0.35);
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#browser {
+  background: var(--nova-bg-toolbar) !important;
+  color: var(--nova-text) !important;
+}
+
+.tabbrowser-tab {
+  border-radius: 10px !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabbrowser-tab[selected] {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.30), rgba(244, 63, 94, 0.18)) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) {
+  background: rgba(251, 146, 60, 0.12) !important;
+}
+
+#urlbar {
+  background: var(--nova-bg-elevated) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 12px !important;
+  color: var(--nova-text) !important;
+}
+
+#urlbar:focus-within {
+  border-color: var(--nova-accent) !important;
+  box-shadow: var(--nova-glow) !important;
+}
+
+toolbarbutton,
+toolbarbutton:hover {
+  color: var(--nova-text) !important;
+}
+
+toolbarbutton:hover {
+  background: rgba(251, 146, 60, 0.18) !important;
+  border-radius: 8px !important;
+}
+
+::selection {
+  background: var(--nova-accent) !important;
+  color: #fff !important;
+}
