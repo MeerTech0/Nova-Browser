@@ -1,76 +1,92 @@
-name: "🚀 Build Nova Windows Installer"
-
-# Builds the Nova stub installer (Tauri) on Windows and publishes it
-# as a GitHub Release asset so the Nova website can link to it.
-# Trigger manually from the Actions tab, or on version tags.
-
+name: Build Nova offline Windows installer
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
-
+    inputs:
+      browser_run_id:
+        description: Successful Nova Windows build run ID in this repository
+        required: true
+      browser_artifact:
+        description: Artifact containing the unpacked browser (nova.exe and xul.dll at its root)
+        required: true
+      release_tag:
+        description: Existing version tag for this browser build (e.g. v1.0.0)
+        required: true
+      publish:
+        description: Publish the tested installer as a prerelease
+        type: boolean
+        default: false
 permissions:
-  contents: write
-
+  actions: read
+  contents: read
 jobs:
-  build-installer:
+  build:
     runs-on: windows-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: "20"
-
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 10
-
-      - name: Install dependencies
-        run: |
-          cd ./static/installers/stub-win64-installer
-          pnpm install
-
-      - name: Build installer
-        run: |
-          cd ./static/installers/stub-win64-installer
-          pnpm tauri build
-
-      - name: Prepare release asset
-        run: |
-          mkdir -p ./output
-          cp ./static/installers/stub-win64-installer/src-tauri/target/release/stub-installer.exe ./output/nova-stub.installer.exe
-
-      - name: Upload installer artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: nova-stub-installer
-          path: output/nova-stub.installer.exe
-          retention-days: 90
-
-      - name: Publish to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: output/nova-stub.installer.exe
-          name: Nova ${{ github.ref_name }}
-          body: |
-            ## Nova Browser ${{ github.ref_name }}
-
-            Your private window to the web — privacy-first, AI-powered search,
-            and mood-based customization.
-
-            **Created by Onyz Studio**
-
-            ### Download
-            - `nova-stub.installer.exe` — Windows 10/11 (64-bit) web installer
+          ref: ${{ inputs.release_tag }}
+          persist-credentials: false
+      - name: Verify browser build provenance
+        shell: pwsh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.browser_run_id }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          if ($env:RUN_ID -notmatch '^\d+$' -or $env:TAG -notmatch '^v\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$') { throw 'Invalid run ID or version tag' }
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $run.conclusion -ne 'success' -or $run.head_sha -ne (git rev-parse HEAD) -or $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY) { throw 'Browser artifact must come from a successful build of the tagged commit in this repository' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.browser_artifact }}
+          run-id: ${{ inputs.browser_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nova-payload
+      - name: Build and smoke-test the offline installer
+        working-directory: static/installers/nova-offline
+        shell: pwsh
+        run: |
+          $payload = Join-Path $env:RUNNER_TEMP 'nova-payload'
+          foreach ($file in @('nova.exe', 'xul.dll', 'application.ini', 'omni.ja')) {
+            if (!(Test-Path "$payload/$file" -PathType Leaf)) { throw "Missing browser payload file: $file" }
+          }
+          if (!(Select-String -Path "$payload/application.ini" -Pattern '^Name=Nova\s*$' -Quiet)) { throw 'The browser payload is not branded Nova' }
+          choco install nsis --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" "/DNOVA_PAYLOAD=$payload" nova.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
+          $install = Join-Path $env:LOCALAPPDATA 'Programs\Nova'
+          $result = Start-Process -FilePath (Resolve-Path ./Nova-Setup-x64.exe).Path -ArgumentList '/S' -Wait -PassThru
+          if ($result.ExitCode -ne 0 -or !(Test-Path "$install/app/nova.exe")) { throw 'Offline install failed' }
+          $browser = Start-Process -FilePath "$install/app/nova.exe" -ArgumentList @('-headless','-no-remote','-CreateProfile','NovaSmoke') -PassThru
+          if (!$browser.WaitForExit(60000)) { $browser.Kill(); throw 'Browser smoke test timed out' }
+          if ($browser.ExitCode -ne 0) { throw 'Installed browser failed to create a profile' }
+          $result = Start-Process -FilePath "$install/Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($result.ExitCode -ne 0 -or (Test-Path "$install/app/nova.exe")) { throw 'Uninstall failed' }
+          $hash = (Get-FileHash ./Nova-Setup-x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Nova-Setup-x64.exe" | Set-Content ./Nova-Setup-x64.exe.sha256 -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-offline-windows-x64
+          path: static/installers/nova-offline/Nova-Setup-x64.exe*
+          if-no-files-found: error
+  release:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nova-offline-windows-x64
+      - name: Publish verified setup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          sha256sum --check Nova-Setup-x64.exe.sha256
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Nova $TAG for Windows" \
+            --notes 'Full offline installer for Windows 10/11 x64. Created by Onyz Studio. This preview is unsigned; Windows may show a SmartScreen warning.' \
+            Nova-Setup-x64.exe Nova-Setup-x64.exe.sha256
