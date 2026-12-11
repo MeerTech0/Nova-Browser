@@ -15,7 +15,7 @@ export function AISearchBar() {
     if (!q) return;
     // AI search endpoint — override via nova.search.ai.endpoint pref.
     const endpoint = "https://www.perplexity.ai/search?q=";
-    window.location.href = endpoint + encodeURIComponent(q);
+    globalThis.location.href = endpoint + encodeURIComponent(q);
   };
 
   return (
